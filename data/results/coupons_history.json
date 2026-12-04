@@ -956,7 +956,8 @@
         "combined_prob": 0.3752,
         "stake": 5.0,
         "expected_value": 0.6681,
-        "result": "PENDING"
+        "result": "LOST",
+        "resolved_at": "2026-12-04T22:21:34.777967"
       },
       {
         "type": "POTRÓJNY",
