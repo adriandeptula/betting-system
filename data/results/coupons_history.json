@@ -515,7 +515,8 @@
         "combined_prob": 0.1254,
         "stake": 5.0,
         "expected_value": 0.7788,
-        "result": "PENDING"
+        "result": "LOST",
+        "resolved_at": "2026-12-13T20:37:08.269022"
       }
     ]
   },
@@ -610,7 +611,8 @@
         "combined_prob": 0.2472,
         "stake": 5.0,
         "expected_value": 0.4564,
-        "result": "PENDING"
+        "result": "LOST",
+        "resolved_at": "2026-12-13T20:37:08.269102"
       },
       {
         "type": "POTRÓJNY",
