@@ -26,14 +26,18 @@
             "model_prob": 0.5133860885896799,
             "market_prob": 0.3884553787439943,
             "edge": 0.12493070984568566,
-            "expected_value": 0.34507155210496143
+            "expected_value": 0.34507155210496143,
+            "final_score": "1:1",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 2.62,
         "combined_prob": 0.5134,
         "stake": 5.0,
         "expected_value": 0.3451,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "PODWÓJNY",
@@ -59,7 +63,9 @@
             "model_prob": 0.56542640809191,
             "market_prob": 0.4639747167400733,
             "edge": 0.10145169135183674,
-            "expected_value": 0.21001251331668747
+            "expected_value": 0.21001251331668747,
+            "final_score": "1:1",
+            "leg_result": "LOST"
           },
           {
             "match_id": "699bf1a1a9eb1b2ed120fea0c2225ddf",
@@ -82,14 +88,18 @@
             "model_prob": 0.6388794771585198,
             "market_prob": 0.5614241001564945,
             "edge": 0.07745537700202532,
-            "expected_value": 0.1308166745705801
+            "expected_value": 0.1308166745705801,
+            "final_score": "1:3",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 3.79,
         "combined_prob": 0.3612,
         "stake": 5.0,
         "expected_value": 0.3683,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "POTRÓJNY",
@@ -138,7 +148,9 @@
             "model_prob": 0.4677865003805429,
             "market_prob": 0.4029344136647323,
             "edge": 0.06485208671581061,
-            "expected_value": 0.15075479093613553
+            "expected_value": 0.15075479093613553,
+            "final_score": "1:1",
+            "leg_result": "LOST"
           },
           {
             "match_id": "4882aeb0406c4c0ae99ea4512e034967",
@@ -161,14 +173,18 @@
             "model_prob": 0.6140750422769943,
             "market_prob": 0.5507526426819577,
             "edge": 0.0633223995950366,
-            "expected_value": 0.09919432567581987
+            "expected_value": 0.09919432567581987,
+            "final_score": "1:2",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 8.28,
         "combined_prob": 0.1676,
         "stake": 5.0,
         "expected_value": 0.3872,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   },
@@ -199,14 +215,18 @@
             "model_prob": 0.4674754068571943,
             "market_prob": 0.35089134468016464,
             "edge": 0.11658406217702966,
-            "expected_value": 0.3369796636115756
+            "expected_value": 0.3369796636115756,
+            "final_score": "0:0",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 2.86,
         "combined_prob": 0.4675,
         "stake": 5.0,
         "expected_value": 0.337,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "PODWÓJNY",
@@ -232,7 +252,9 @@
             "model_prob": 0.6543970124402285,
             "market_prob": 0.5570400934984553,
             "edge": 0.09735691894177323,
-            "expected_value": 0.17137065226800918
+            "expected_value": 0.17137065226800918,
+            "final_score": "1:2",
+            "leg_result": "LOST"
           },
           {
             "match_id": "489329ce5c1c2d1e2678e41acacaa78d",
@@ -262,7 +284,9 @@
         "combined_prob": 0.4045,
         "stake": 5.0,
         "expected_value": 0.3395,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "POTRÓJNY",
@@ -288,7 +312,9 @@
             "model_prob": 0.45033458568986273,
             "market_prob": 0.363403147520578,
             "edge": 0.08693143816928472,
-            "expected_value": 0.22040672721952803
+            "expected_value": 0.22040672721952803,
+            "final_score": "1:2",
+            "leg_result": "LOST"
           },
           {
             "match_id": "af844c8833e6de4db916dd52c7b28095",
@@ -311,7 +337,9 @@
             "model_prob": 0.5288794124802826,
             "market_prob": 0.4433887569279493,
             "edge": 0.08549065555233326,
-            "expected_value": 0.20584506045504414
+            "expected_value": 0.20584506045504414,
+            "final_score": "2:1",
+            "leg_result": "WON"
           },
           {
             "match_id": "cd1de2ada1b712d0476fe341467e62c2",
@@ -334,14 +362,18 @@
             "model_prob": 0.5484023325555953,
             "market_prob": 0.47012533172180027,
             "edge": 0.07827700083379507,
-            "expected_value": 0.16261294501786216
+            "expected_value": 0.16261294501786216,
+            "final_score": "4:1",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 13.1,
         "combined_prob": 0.1306,
         "stake": 5.0,
         "expected_value": 0.7109,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   },
@@ -372,15 +404,18 @@
             "model_prob": 0.5460316179295905,
             "market_prob": 0.38411078717201164,
             "edge": 0.1619208307575789,
-            "expected_value": 0.41968220661693545
+            "expected_value": 0.41968220661693545,
+            "final_score": "2:0",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 2.6,
         "combined_prob": 0.546,
         "stake": 5.0,
         "expected_value": 0.4197,
-        "result": "LOST",
-        "resolved_at": "2026-10-13T00:10:49.882972"
+        "result": "WON",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00",
+        "correction": "2026-12-31: ręczna korekta, poprzednio LOST. Źródło: football-data.co.uk (data/raw/all_matches.csv)"
       },
       {
         "type": "PODWÓJNY",
@@ -406,7 +441,9 @@
             "model_prob": 0.46058021004385186,
             "market_prob": 0.35089134468016464,
             "edge": 0.10968886536368722,
-            "expected_value": 0.31725940072541636
+            "expected_value": 0.31725940072541636,
+            "final_score": "0:0",
+            "leg_result": "LOST"
           },
           {
             "match_id": "cd1de2ada1b712d0476fe341467e62c2",
@@ -429,14 +466,18 @@
             "model_prob": 0.5712111617885267,
             "market_prob": 0.47012533172180027,
             "edge": 0.10108583006672645,
-            "expected_value": 0.2109676629916768
+            "expected_value": 0.2109676629916768,
+            "final_score": "4:1",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 6.06,
         "combined_prob": 0.2631,
         "stake": 5.0,
         "expected_value": 0.5952,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "POTRÓJNY",
@@ -462,7 +503,9 @@
             "model_prob": 0.4712305331908423,
             "market_prob": 0.3755004003202562,
             "edge": 0.09573013287058607,
-            "expected_value": 0.27232243961527436
+            "expected_value": 0.27232243961527436,
+            "final_score": "0:0",
+            "leg_result": "LOST"
           },
           {
             "match_id": "489329ce5c1c2d1e2678e41acacaa78d",
@@ -508,7 +551,9 @@
             "model_prob": 0.43459664416815036,
             "market_prob": 0.3528740508829166,
             "edge": 0.08172259328523374,
-            "expected_value": 0.23425446943754702
+            "expected_value": 0.23425446943754702,
+            "final_score": "0:5",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 14.19,
@@ -547,15 +592,18 @@
             "model_prob": 0.5396116905338174,
             "market_prob": 0.38243417418523296,
             "edge": 0.15717751634858446,
-            "expected_value": 0.40299039538792525
+            "expected_value": 0.40299039538792525,
+            "final_score": "2:0",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 2.6,
         "combined_prob": 0.5396,
         "stake": 5.0,
         "expected_value": 0.403,
-        "result": "LOST",
-        "resolved_at": "2026-10-13T00:10:49.883071"
+        "result": "WON",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00",
+        "correction": "2026-12-31: ręczna korekta, poprzednio LOST. Źródło: football-data.co.uk (data/raw/all_matches.csv)"
       },
       {
         "type": "PODWÓJNY",
@@ -581,7 +629,9 @@
             "model_prob": 0.5755369404679571,
             "market_prob": 0.4772828819696838,
             "edge": 0.09825405849827329,
-            "expected_value": 0.1856060973639917
+            "expected_value": 0.1856060973639917,
+            "final_score": "4:1",
+            "leg_result": "WON"
           },
           {
             "match_id": "1d779cd51003d8f01a9378594cea630e",
@@ -604,15 +654,18 @@
             "model_prob": 0.42949809354549995,
             "market_prob": 0.3491215342861246,
             "edge": 0.08037655925937537,
-            "expected_value": 0.2283645475401297
+            "expected_value": 0.2283645475401297,
+            "final_score": "0:5",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 5.89,
         "combined_prob": 0.2472,
         "stake": 5.0,
         "expected_value": 0.4564,
-        "result": "LOST",
-        "resolved_at": "2026-12-13T20:37:08.269102"
+        "result": "WON",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00",
+        "correction": "2026-12-31: ręczna korekta, poprzednio LOST. Źródło: football-data.co.uk (data/raw/all_matches.csv)"
       },
       {
         "type": "POTRÓJNY",
@@ -638,7 +691,9 @@
             "model_prob": 0.6160445246527674,
             "market_prob": 0.5376680212566427,
             "edge": 0.07837650339612467,
-            "expected_value": 0.15200326110067497
+            "expected_value": 0.15200326110067497,
+            "final_score": "1:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "e7173ec5e96af4ce96a3ecec6bb65e4c",
@@ -661,7 +716,9 @@
             "model_prob": 0.6124056990636545,
             "market_prob": 0.538320610687023,
             "edge": 0.07408508837663152,
-            "expected_value": 0.1023302583145782
+            "expected_value": 0.1023302583145782,
+            "final_score": "3:0",
+            "leg_result": "WON"
           },
           {
             "match_id": "5744a34d60a47f720af59a055dab12c5",
@@ -684,14 +741,18 @@
             "model_prob": 0.42095868350443955,
             "market_prob": 0.34891308780945396,
             "edge": 0.07204559569498559,
-            "expected_value": 0.20394183482269712
+            "expected_value": 0.20394183482269712,
+            "final_score": "0:0",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 9.63,
         "combined_prob": 0.1588,
         "stake": 5.0,
         "expected_value": 0.5289,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   },
@@ -722,14 +783,18 @@
             "model_prob": 0.6948505559099984,
             "market_prob": 0.5631448375728021,
             "edge": 0.13170571833719635,
-            "expected_value": 0.23683398951979728
+            "expected_value": 0.23683398951979728,
+            "final_score": "1:3",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 1.78,
         "combined_prob": 0.6949,
         "stake": 5.0,
         "expected_value": 0.2368,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "PODWÓJNY",
@@ -755,7 +820,9 @@
             "model_prob": 0.5974253854375569,
             "market_prob": 0.47487293814775,
             "edge": 0.12255244728980685,
-            "expected_value": 0.24264480171011837
+            "expected_value": 0.24264480171011837,
+            "final_score": "4:1",
+            "leg_result": "WON"
           },
           {
             "match_id": "c9967d75c8f01ef52b52d7c6a2680408",
@@ -778,14 +845,18 @@
             "model_prob": 0.6535761462497851,
             "market_prob": 0.5376680212566427,
             "edge": 0.1159081249931424,
-            "expected_value": 0.22218739348709815
+            "expected_value": 0.22218739348709815,
+            "final_score": "1:2",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 3.89,
         "combined_prob": 0.3905,
         "stake": 5.0,
         "expected_value": 0.5187,
-        "result": "PENDING"
+        "result": "WON",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "POTRÓJNY",
@@ -811,7 +882,9 @@
             "model_prob": 0.559840421993542,
             "market_prob": 0.45180281670491557,
             "edge": 0.10803760528862644,
-            "expected_value": 0.22045211994592173
+            "expected_value": 0.22045211994592173,
+            "final_score": "1:1",
+            "leg_result": "LOST"
           },
           {
             "match_id": "4ad2ab499ea6b0d3e3c5c0a2e015466d",
@@ -834,7 +907,9 @@
             "model_prob": 0.8001739734801734,
             "market_prob": 0.7103146645833187,
             "edge": 0.08985930889685467,
-            "expected_value": 0.12824530260704448
+            "expected_value": 0.12824530260704448,
+            "final_score": "1:1",
+            "leg_result": "WON"
           },
           {
             "match_id": "5744a34d60a47f720af59a055dab12c5",
@@ -857,14 +932,18 @@
             "model_prob": 0.42288117098575767,
             "market_prob": 0.3331853988683013,
             "edge": 0.08969577211745638,
-            "expected_value": 0.26864351295727307
+            "expected_value": 0.26864351295727307,
+            "final_score": "0:0",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 9.22,
         "combined_prob": 0.1894,
         "stake": 5.0,
         "expected_value": 0.7469,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   },
@@ -895,14 +974,18 @@
             "model_prob": 0.8245872615808677,
             "market_prob": 0.684152401987852,
             "edge": 0.14043485959301572,
-            "expected_value": 0.20389740190806682
+            "expected_value": 0.20389740190806682,
+            "final_score": "0:0",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 1.46,
         "combined_prob": 0.8246,
         "stake": 5.0,
         "expected_value": 0.2039,
-        "result": "PENDING"
+        "result": "WON",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "PODWÓJNY",
@@ -928,7 +1011,9 @@
             "model_prob": 0.6704250868493492,
             "market_prob": 0.5328087677392159,
             "edge": 0.13761631911013328,
-            "expected_value": 0.2738076650137635
+            "expected_value": 0.2738076650137635,
+            "final_score": "0:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "8a9614a1c1dd66d813d98f08f3d7efd8",
@@ -951,15 +1036,18 @@
             "model_prob": 0.559628420943955,
             "market_prob": 0.4258023514458214,
             "edge": 0.13382606949813364,
-            "expected_value": 0.3095305050088548
+            "expected_value": 0.3095305050088548,
+            "final_score": "0:2",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 4.45,
         "combined_prob": 0.3752,
         "stake": 5.0,
         "expected_value": 0.6681,
-        "result": "LOST",
-        "resolved_at": "2026-12-04T22:21:34.777967"
+        "result": "WON",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00",
+        "correction": "2026-12-31: ręczna korekta, poprzednio LOST. Źródło: football-data.co.uk (data/raw/all_matches.csv)"
       },
       {
         "type": "POTRÓJNY",
@@ -985,7 +1073,9 @@
             "model_prob": 0.6006948921206497,
             "market_prob": 0.47487293814775,
             "edge": 0.12582195397289975,
-            "expected_value": 0.2494453756109516
+            "expected_value": 0.2494453756109516,
+            "final_score": "4:1",
+            "leg_result": "WON"
           },
           {
             "match_id": "4d99d206793841a85ad25c977bb6dcb2",
@@ -1008,7 +1098,9 @@
             "model_prob": 0.7285110156619365,
             "market_prob": 0.6056330149495853,
             "edge": 0.12287800071235122,
-            "expected_value": 0.20204317584219522
+            "expected_value": 0.20204317584219522,
+            "final_score": "3:1",
+            "leg_result": "LOST"
           },
           {
             "match_id": "b68fd46a853603c38e3f4750b40181a0",
@@ -1031,14 +1123,18 @@
             "model_prob": 0.6563900762662913,
             "market_prob": 0.535272000631031,
             "edge": 0.12111807563526034,
-            "expected_value": 0.22744944261796474
+            "expected_value": 0.22744944261796474,
+            "final_score": "0:0",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 6.42,
         "combined_prob": 0.2872,
         "stake": 5.0,
         "expected_value": 0.8435,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   },
@@ -1069,7 +1165,9 @@
             "model_prob": 0.6930136180062312,
             "market_prob": 0.5245829027019047,
             "edge": 0.16843071530432652,
-            "expected_value": 0.3236560103919015
+            "expected_value": 0.3236560103919015,
+            "final_score": "3:0",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 1.91,
@@ -1103,7 +1201,9 @@
             "model_prob": 0.8217859734280158,
             "market_prob": 0.6734478756397816,
             "edge": 0.14833809778823426,
-            "expected_value": 0.21624324067346334
+            "expected_value": 0.21624324067346334,
+            "final_score": "0:0",
+            "leg_result": "WON"
           },
           {
             "match_id": "603c9ac841df33429339ad9b4035dfba",
@@ -1126,7 +1226,9 @@
             "model_prob": 0.5142250597712504,
             "market_prob": 0.37118477798137967,
             "edge": 0.14304028178987077,
-            "expected_value": 0.36269640839381356
+            "expected_value": 0.36269640839381356,
+            "final_score": "1:1",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 3.92,
@@ -1160,7 +1262,9 @@
             "model_prob": 0.5208213304974479,
             "market_prob": 0.3798937989379894,
             "edge": 0.14092753155945853,
-            "expected_value": 0.380176525818237
+            "expected_value": 0.380176525818237,
+            "final_score": "1:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "16d630db70148b881d146a87220b6c2c",
@@ -1183,7 +1287,9 @@
             "model_prob": 0.4850665518969734,
             "market_prob": 0.36738331291077203,
             "edge": 0.11768323898620137,
-            "expected_value": 0.30967969012182817
+            "expected_value": 0.30967969012182817,
+            "final_score": "1:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "0568f4e3240e33cd97331e3e6b5ae536",
@@ -1206,14 +1312,18 @@
             "model_prob": 0.48414766828942274,
             "market_prob": 0.37232509546797316,
             "edge": 0.11182257282144958,
-            "expected_value": 0.28783279764986447
+            "expected_value": 0.28783279764986447,
+            "final_score": "0:1",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 19.03,
         "combined_prob": 0.1223,
         "stake": 5.0,
         "expected_value": 1.3279,
-        "result": "PENDING"
+        "result": "WON",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv); publiczne serwisy z wynikami (ESPN, Sporting Life, Sky Sports, strona Leeds United)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   },
@@ -1244,7 +1354,9 @@
             "model_prob": 0.6913634722317683,
             "market_prob": 0.5269575437050096,
             "edge": 0.16440592852675873,
-            "expected_value": 0.31359059724035965
+            "expected_value": 0.31359059724035965,
+            "final_score": "3:0",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 1.9,
@@ -1278,7 +1390,9 @@
             "model_prob": 0.8217859734280158,
             "market_prob": 0.6734478756397816,
             "edge": 0.14833809778823426,
-            "expected_value": 0.21624324067346334
+            "expected_value": 0.21624324067346334,
+            "final_score": "0:0",
+            "leg_result": "WON"
           },
           {
             "match_id": "603c9ac841df33429339ad9b4035dfba",
@@ -1301,7 +1415,9 @@
             "model_prob": 0.5142250597712504,
             "market_prob": 0.37118477798137967,
             "edge": 0.14304028178987077,
-            "expected_value": 0.36269640839381356
+            "expected_value": 0.36269640839381356,
+            "final_score": "1:1",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 3.92,
@@ -1335,7 +1451,9 @@
             "model_prob": 0.5143160969112274,
             "market_prob": 0.3810201252939434,
             "edge": 0.13329597161728396,
-            "expected_value": 0.34750817390741573
+            "expected_value": 0.34750817390741573,
+            "final_score": "1:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "16d630db70148b881d146a87220b6c2c",
@@ -1358,7 +1476,9 @@
             "model_prob": 0.480740877068261,
             "market_prob": 0.36566976627293285,
             "edge": 0.11507111079532817,
-            "expected_value": 0.30761518562567014
+            "expected_value": 0.30761518562567014,
+            "final_score": "1:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "0568f4e3240e33cd97331e3e6b5ae536",
@@ -1381,14 +1501,18 @@
             "model_prob": 0.48414766828942274,
             "market_prob": 0.37232509546797316,
             "edge": 0.11182257282144958,
-            "expected_value": 0.28783279764986447
+            "expected_value": 0.28783279764986447,
+            "final_score": "0:1",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 18.96,
         "combined_prob": 0.1197,
         "stake": 5.0,
         "expected_value": 1.2692,
-        "result": "PENDING"
+        "result": "WON",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv); publiczne serwisy z wynikami (ESPN, Sporting Life, Sky Sports, strona Leeds United)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   },
@@ -1419,7 +1543,9 @@
             "model_prob": 0.6967897708400614,
             "market_prob": 0.5296836295323437,
             "edge": 0.16710614130771773,
-            "expected_value": 0.31693266688771615
+            "expected_value": 0.31693266688771615,
+            "final_score": "3:0",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 1.89,
@@ -1453,7 +1579,9 @@
             "model_prob": 0.5799544979433328,
             "market_prob": 0.41791676961632135,
             "edge": 0.1620377283270114,
-            "expected_value": 0.38609125008456546
+            "expected_value": 0.38609125008456546,
+            "final_score": "1:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "c599d8d62d6cd79a1c4c330c8d58f4ed",
@@ -1476,14 +1604,18 @@
             "model_prob": 0.8217859734280158,
             "market_prob": 0.6734478756397816,
             "edge": 0.14833809778823426,
-            "expected_value": 0.21624324067346334
+            "expected_value": 0.21624324067346334,
+            "final_score": "0:0",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 3.54,
         "combined_prob": 0.4766,
         "stake": 5.0,
         "expected_value": 0.6858,
-        "result": "PENDING"
+        "result": "WON",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: football-data.co.uk (data/raw/all_matches.csv); publiczne serwisy z wynikami (ESPN, Sporting Life, Sky Sports, strona Leeds United)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "POTRÓJNY",
@@ -1509,7 +1641,9 @@
             "model_prob": 0.49196094014605235,
             "market_prob": 0.3600576092174748,
             "edge": 0.13190333092857753,
-            "expected_value": 0.3725710230074861
+            "expected_value": 0.3725710230074861,
+            "final_score": "1:1",
+            "leg_result": "LOST"
           },
           {
             "match_id": "5832566a554f0c48e3e76d0449ced594",
@@ -1532,7 +1666,9 @@
             "model_prob": 0.4283098798177079,
             "market_prob": 0.31461291492089355,
             "edge": 0.11369696489681436,
-            "expected_value": 0.3448930226276028
+            "expected_value": 0.3448930226276028,
+            "final_score": "0:2",
+            "leg_result": "WON"
           },
           {
             "match_id": "0568f4e3240e33cd97331e3e6b5ae536",
@@ -1555,7 +1691,9 @@
             "model_prob": 0.48414766828942274,
             "market_prob": 0.37232509546797316,
             "edge": 0.11182257282144958,
-            "expected_value": 0.28783279764986447
+            "expected_value": 0.28783279764986447,
+            "final_score": "0:1",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 23.3,
@@ -1594,7 +1732,9 @@
             "model_prob": 0.5180897539425027,
             "market_prob": 0.3973742736207763,
             "edge": 0.12071548032172635,
-            "expected_value": 0.2952243848562568
+            "expected_value": 0.2952243848562568,
+            "final_score": "3:2",
+            "leg_result": "LOST"
           }
         ],
         "total_odds": 2.5,
@@ -1628,7 +1768,9 @@
             "model_prob": 0.6167325505819604,
             "market_prob": 0.5169946332737031,
             "edge": 0.09973791730825732,
-            "expected_value": 0.19029382262318362
+            "expected_value": 0.19029382262318362,
+            "final_score": "0:1",
+            "leg_result": "WON"
           },
           {
             "match_id": "f47ad49910710e3636f51b0b0898306d",
@@ -1651,14 +1793,18 @@
             "model_prob": 0.6994743523929989,
             "market_prob": 0.6029213286987195,
             "edge": 0.09655302369427943,
-            "expected_value": 0.17511691202023827
+            "expected_value": 0.17511691202023827,
+            "final_score": "2:3",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 3.24,
         "combined_prob": 0.4314,
         "stake": 5.0,
         "expected_value": 0.3987,
-        "result": "PENDING"
+        "result": "WON",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: publiczne serwisy z wynikami (ESPN, Sporting Life, Sky Sports, strona Leeds United)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       },
       {
         "type": "POTRÓJNY",
@@ -1684,7 +1830,9 @@
             "model_prob": 0.5156495248844093,
             "market_prob": 0.4192589908506205,
             "edge": 0.09639053403378878,
-            "expected_value": 0.21177638347836192
+            "expected_value": 0.21177638347836192,
+            "final_score": "1:0",
+            "leg_result": "LOST"
           },
           {
             "match_id": "5e7091737af6a48716cf66a77980d8af",
@@ -1707,7 +1855,9 @@
             "model_prob": 0.6128695831871582,
             "market_prob": 0.5169720078117734,
             "edge": 0.09589757537538479,
-            "expected_value": 0.18283829555121534
+            "expected_value": 0.18283829555121534,
+            "final_score": "3:4",
+            "leg_result": "WON"
           },
           {
             "match_id": "157189c91b8cdd9f8753a8c4d196c8d1",
@@ -1730,14 +1880,18 @@
             "model_prob": 0.6844140254456392,
             "market_prob": 0.5908454527272207,
             "edge": 0.09356857271841856,
-            "expected_value": 0.15665970300313026
+            "expected_value": 0.15665970300313026,
+            "final_score": "1:1",
+            "leg_result": "WON"
           }
         ],
         "total_odds": 7.66,
         "combined_prob": 0.2163,
         "stake": 5.0,
         "expected_value": 0.6579,
-        "result": "PENDING"
+        "result": "LOST",
+        "correction": "2026-12-31: ręczna korekta, poprzednio PENDING. Źródło: publiczne serwisy z wynikami (ESPN, Sporting Life, Sky Sports, strona Leeds United)",
+        "resolved_at": "2026-12-31T08:02:06.035361+00:00"
       }
     ]
   }

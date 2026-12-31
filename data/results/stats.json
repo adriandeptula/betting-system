@@ -1,13 +1,20 @@
 {
   "total_coupons": 30,
-  "won": 0,
-  "lost": 0,
-  "pending": 30,
-  "staked_resolved": 0.0,
-  "total_model_return": 0.0,
-  "model_roi": 0.0,
+  "won": 10,
+  "lost": 20,
+  "pending": 0,
+  "staked_resolved": 150.0,
+  "total_model_return": 328.3,
+  "model_roi": 118.86666666666667,
+  "paper_total_coupons": 0,
+  "paper_won": 0,
+  "paper_lost": 0,
+  "paper_pending": 0,
+  "paper_return": 0.0,
+  "paper_roi": 0.0,
+  "overdue": 0,
   "clv_avg": 0.0,
   "clv_legs": 0,
   "clv_positive_pct": 0.0,
-  "updated_at": "2026-05-08T05:32:31.982507"
+  "updated_at": "2026-12-31T08:02:06.062834+00:00"
 }
