@@ -5,6 +5,11 @@ Działa w 100% na GitHub Actions. Koszt: **0 zł/miesiąc**.
 
 ---
 
+
+> **Stan na 31.12.2026: tryb testowy, bez stawek.** Model nie ma potwierdzonej przewagi nad
+> bukmacherem (backtest: ok. -8%). Typy służą do sprawdzenia modelu, nie do gry. Aktualne zasady
+> działania i lista znanych błędów są na początku `CLAUDE.md`; opisy v1.6 poniżej mogą być nieaktualne.
+
 ## Spis treści
 
 1. [Jak to działa](#jak-to-działa)

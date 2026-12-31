@@ -2,7 +2,8 @@ name: Weekly Retrain
 
 on:
   schedule:
-    - cron: '0 5 * * 1'
+    # Dane pobiera daily_fetch; tu nie zużywamy limitu kursów
+    - cron: '43 4 * * 1'
   workflow_dispatch:
 
 concurrency:
@@ -30,16 +31,6 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch fresh data and update CLV
-        env:
-          ODDS_API_KEY:     ${{ secrets.ODDS_API_KEY }}
-          ODDS_API_KEY_2:   ${{ secrets.ODDS_API_KEY_2 }}
-          ODDS_API_KEY_3:   ${{ secrets.ODDS_API_KEY_3 }}
-          BANKROLL:         ${{ secrets.BANKROLL }}
-          TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python main.py fetch
-
       - name: Retrain model (Optuna + ensemble XGB+LGB)
         env:
           BANKROLL:         ${{ secrets.BANKROLL }}
@@ -49,9 +40,6 @@ jobs:
 
       - name: Send weekly stats (ROI + CLV)
         env:
-          ODDS_API_KEY:     ${{ secrets.ODDS_API_KEY }}
-          ODDS_API_KEY_2:   ${{ secrets.ODDS_API_KEY_2 }}
-          ODDS_API_KEY_3:   ${{ secrets.ODDS_API_KEY_3 }}
           BANKROLL:         ${{ secrets.BANKROLL }}
           TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

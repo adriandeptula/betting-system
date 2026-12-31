@@ -16,6 +16,7 @@ Użycie:
     )
 """
 import logging
+import re
 import time
 from typing import Any
 
@@ -25,6 +26,12 @@ log = logging.getLogger(__name__)
 
 # Kody HTTP które oznaczają wyczerpanie limitu — przełącz na kolejny klucz
 _QUOTA_ERRORS = {401, 402, 403, 429}
+
+
+def redact(text: object) -> str:
+    """Usuwa klucze API i token bota z tekstu (wyjątki requests zawierają pełny URL)."""
+    text = re.sub(r"(?i)(api_?key=)[^&\s'\")]+", r"\1***", str(text))
+    return re.sub(r"/bot[^/\s]+/", "/bot***/", text)
 
 
 def api_get(
@@ -77,8 +84,8 @@ def api_get(
                 timeout=timeout,
             )
         except requests.RequestException as exc:
-            last_error = str(exc)
-            log.warning(f"[api_utils] Klucz #{idx}: błąd sieci – {exc}")
+            last_error = redact(exc)
+            log.warning(f"[api_utils] Klucz #{idx}: błąd sieci – {last_error}")
             time.sleep(retry_wait)
             continue
 
@@ -101,7 +108,8 @@ def api_get(
             time.sleep(retry_wait)
             continue
 
-        resp.raise_for_status()
+        # Nie używamy raise_for_status(): jego komunikat zawiera URL z kluczem.
+        raise requests.HTTPError(f"HTTP {resp.status_code} dla {url}", response=resp)
 
     raise RuntimeError(
         f"Wszystkie {len(keys)} klucze API wyczerpane lub błędne. "

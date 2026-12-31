@@ -103,8 +103,7 @@ def fetch_all_stats() -> None:
                 frames.append(df)
 
     if not frames:
-        log.error("Nie pobrano żadnych danych! Sprawdź połączenie z internetem.")
-        return
+        raise RuntimeError("football-data.co.uk: nie pobrano żadnych wyników")
 
     all_matches = pd.concat(frames, ignore_index=True)
 

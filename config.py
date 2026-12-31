@@ -87,6 +87,13 @@ KELLY_FRACTION     = 0.25  # Frakcja Kelly (0.25 = bezpieczna)
 MAX_BET_PCT        = 0.03  # Max 3 % bankrollu na jeden kupon
 
 
+# ── Tryb „na papierze” ────────────────────────────────────────────────────────
+# True = typy bez stawek, wynik liczony po 1 jednostce na kupon.
+# Backtest (sezony 23/24-25/26, 1378 zakładów) dał ok. -8% zwrotu, więc model nie
+# ma potwierdzonej przewagi. Nie wyłączaj, dopóki typy nie pobiją rynku.
+PAPER_MODE = True
+
+
 # ── Bankroll ──────────────────────────────────────────────────────────────────
 _bankroll_raw = os.environ.get("BANKROLL", "1000")
 try:

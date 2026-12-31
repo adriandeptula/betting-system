@@ -233,8 +233,7 @@ def train_model() -> None:
 
     csv_path = f"{DATA_RAW}/all_matches.csv"
     if not Path(csv_path).exists():
-        log.error(f"Brak danych: {csv_path}. Uruchom najpierw: python main.py fetch")
-        return
+        raise RuntimeError(f"Brak danych: {csv_path}. Uruchom najpierw: python main.py fetch")
 
     df = pd.read_csv(csv_path)
     log.info(f"Wczytano {len(df)} historycznych meczów")
@@ -242,8 +241,7 @@ def train_model() -> None:
     X, y = compute_features(df)
 
     if len(X) < 200:
-        log.error(f"Za mało danych treningowych: {len(X)}. Potrzeba min. 200.")
-        return
+        raise RuntimeError(f"Za mało danych treningowych: {len(X)}. Potrzeba min. 200.")
 
     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
     league_col   = "league" if "league" in df.columns else "League"

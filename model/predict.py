@@ -143,6 +143,9 @@ def _parse_odds_to_upcoming(events: list) -> list[dict]:
             "odds_h":        odds_h,
             "odds_d":        odds_d,
             "odds_a":        odds_a,
+            "odds_at":       max(
+                (bm.get("last_update") or "" for bm in ev.get("bookmakers", [])), default=""
+            ),
         })
 
     log.info(f"Sparsowano {len(upcoming)} nadchodzących meczów z kursami")
@@ -201,6 +204,7 @@ def predict_matches() -> list:
             "away_team":        match["away_team"],
             "league_code":      match["league"],
             "commence_time":    match["commence_time"],
+            "odds_at":          match["odds_at"],
             "odds_home":        odds_h,
             "odds_draw":        odds_d,
             "odds_away":        odds_a,

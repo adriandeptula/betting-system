@@ -254,64 +254,41 @@ class TestCLV:
         assert result["avg_clv"] == 0.0
 
 
+class _FakeModel:
+    """Atrapa modelu. Zwykła klasa, bo MagicMock nie da się zapisać przez pickle."""
+
+
 class TestEnsemblePredict:
     """Testy dla logiki ensemble w model/predict.py"""
 
+    @staticmethod
+    def _load(tmp_path, monkeypatch, content: dict):
+        import pickle
+
+        import model.predict as mp
+        pkl_path = tmp_path / "model.pkl"
+        pkl_path.write_bytes(pickle.dumps(content))
+        monkeypatch.setattr(mp, "MODEL_PATH", str(pkl_path))
+        return mp.load_model()
+
     def test_load_model_handles_legacy_format(self, tmp_path, monkeypatch):
         """load_model() powinno obsłużyć stary format v1.5 bez błędu."""
-        import pickle
-        from unittest.mock import MagicMock
-
-        # Symulacja starego formatu pkl
-        mock_model = MagicMock()
-        mock_model.predict_proba = MagicMock(return_value=[[0.5, 0.3, 0.2]])
-
-        pkl_path = tmp_path / "model.pkl"
-        with open(pkl_path, "wb") as f:
-            pickle.dump({
-                "model":        mock_model,
-                "feature_cols": ["a", "b"],
-                "league_codes": {},
-            }, f)
-
-        monkeypatch.setattr("config.MODEL_PATH", str(pkl_path))
-        import importlib
-        import model.predict as mp
-        importlib.reload(mp)
-
-        result = mp.load_model()
-        assert result is not None
-        models, feature_cols, _ = result
+        models, feature_cols, _ = self._load(tmp_path, monkeypatch, {
+            "model": _FakeModel(), "feature_cols": ["a", "b"], "league_codes": {},
+        })
         assert len(models) == 1
+        assert feature_cols == ["a", "b"]
 
     def test_load_model_handles_ensemble_format(self, tmp_path, monkeypatch):
         """load_model() poprawnie odczytuje nowy format ensemble v1.6."""
-        import pickle
-        from unittest.mock import MagicMock
-
-        mock_xgb = MagicMock()
-        mock_lgb = MagicMock()
-
-        pkl_path = tmp_path / "model.pkl"
-        with open(pkl_path, "wb") as f:
-            pickle.dump({
-                "model_type":  "ensemble",
-                "models":      [mock_xgb, mock_lgb],
-                "model_names": ["XGBoost", "LightGBM"],
-                "weights":     [0.5, 0.5],
-                "feature_cols": ["a", "b"],
-                "league_codes": {},
-                "metrics":     {"accuracy": 0.55, "log_loss": 0.9, "optuna_trials": 30},
-            }, f)
-
-        monkeypatch.setattr("config.MODEL_PATH", str(pkl_path))
-        import importlib
-        import model.predict as mp
-        importlib.reload(mp)
-
-        result = mp.load_model()
-        assert result is not None
-        models, _, _ = result
+        models, _, _ = self._load(tmp_path, monkeypatch, {
+            "model_type":   "ensemble",
+            "models":       [_FakeModel(), _FakeModel()],
+            "model_names":  ["XGBoost", "LightGBM"],
+            "feature_cols": ["a", "b"],
+            "league_codes": {},
+            "metrics":      {"accuracy": 0.55, "log_loss": 0.9, "optuna_trials": 30},
+        })
         assert len(models) == 2
 
     def test_proba_ensemble_average(self):

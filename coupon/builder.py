@@ -21,7 +21,7 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
-from config import COUPONS_PER_WEEK, DATA_RESULTS
+from config import COUPONS_PER_WEEK, DATA_RESULTS, PAPER_MODE
 from coupon.kelly import kelly_stake, parlay_stake
 
 log = logging.getLogger(__name__)
@@ -51,6 +51,7 @@ def _slim_leg(vb: dict) -> dict:
         "away_team":     vb.get("away_team", ""),
         "league_code":   vb.get("league_code", ""),
         "commence_time": vb.get("commence_time", ""),
+        "odds_at":       vb.get("odds_at", ""),
         "bet_outcome":   vb.get("bet_outcome", ""),
         "bet_label":     vb.get("bet_label", ""),
         "bet_odds":      vb.get("bet_odds", 0.0),
@@ -136,8 +137,21 @@ def build_coupons(value_bets: list) -> list:
             })
 
     coupons = coupons[:COUPONS_PER_WEEK]
+    if PAPER_MODE:
+        for coupon in coupons:
+            coupon["paper"] = True
+            coupon["stake"] = 0.0
     log.info(f"Zbudowano {len(coupons)} kuponów")
     return coupons
+
+
+def next_coupon_number() -> int:
+    """Globalny numer następnego kuponu (numeracja ciągła w całej historii)."""
+    history_path = Path(DATA_RESULTS) / "coupons_history.json"
+    if not history_path.exists():
+        return 1
+    with open(history_path, encoding="utf-8") as f:
+        return sum(len(e.get("coupons", [])) for e in json.load(f)) + 1
 
 
 def save_coupons(coupons: list) -> None:

@@ -2,7 +2,7 @@ name: Daily Data Fetch
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '13 6 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -40,10 +40,24 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python main.py fetch
 
+      # Także po błędzie: to, co udało się pobrać, zostaje zapisane
       - name: Commit updated data
+        if: ${{ !cancelled() }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/raw/ data/odds/ data/results/
           git diff --staged --quiet || git commit -m "data: update $(date +'%Y-%m-%d')"
           git push
+
+      # Strażnik z zewnątrz: brak sygnału = alert od healthchecks.io.
+      # Wykrywa też sytuację, gdy GitHub w ogóle nie uruchomi zadania.
+      - name: Heartbeat
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: |
+          if [ -z "$HEALTHCHECK_URL" ]; then
+            echo "::warning::Brak sekretu HEALTHCHECK_URL, strażnik jest wyłączony"
+          else
+            curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL"
+          fi

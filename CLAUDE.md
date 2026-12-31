@@ -6,6 +6,26 @@ coupon/kelly.py, model/evaluate.py i pipeline/fetch_clv.py.
 
 ---
 
+## Zmiany po audycie z 31.12.2026 (ważniejsze niż opis v1.6 poniżej)
+
+- **`main.py` to orkiestrator, nie bot.** Od 7.05 do 31.12.2026 zawierał omyłkową kopię
+  `notify/bot_handler.py`, więc żadne zadanie nie działało. Pilnuje tego `tests/test_pipeline.py`.
+- **Tryb „na papierze”** (`PAPER_MODE = True` w `config.py`): typy bez stawek, wynik liczony
+  po 1 jednostce. Backtest dał ok. -8% zwrotu na 1378 zakładach.
+- **Rozliczanie** robi tylko `python main.py resolve`, raz dziennie. Bot i `/stats` nie pytają
+  API o wyniki. Mecz rozpoznajemy po ID, zapasowo po nazwach **i dacie**. Wynik nogi zapisuje się od razu.
+- **Limit The Odds API:** 5 kredytów dziennie za kursy i do 10 za wyniki, razem do ok. 465 miesięcznie.
+  Jedno darmowe konto ma 500. Nie dodawaj zapytań bez przeliczenia.
+- **Awarie:** błąd = kod wyjścia 1 i alert na Telegramie. Nie ukrywaj wyjątków w `log.warning`.
+  Tekst wyjątków z `requests` zawsze przepuszczaj przez `api_utils.redact()` (zawiera klucze).
+- **Testy:** `python -m pytest tests/ -v`, uruchamiane też przez workflow `Tests` po każdym pushu.
+
+**Znane, jeszcze nienaprawione:** kod `P1` w `config.py` to liga portugalska, nie Ekstraklasa;
+29 z 96 nazw drużyn nie pasuje do danych treningowych; kursy 1X/X2/12 są wyliczone bez marży;
+brak kursu jest zastępowany wartością domyślną; brak kontroli wieku kursów i ochrony przed powtórką typu.
+
+---
+
 ## Czym jest ten projekt
 
 Automatyczny system value bettingu na piłkę nożną. Stack:

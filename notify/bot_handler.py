@@ -3,10 +3,8 @@ notify/bot_handler.py
 Dwukierunkowa komunikacja z Telegramem – obsługa komend.
 
 Działa przez polling (getUpdates) uruchamiany co godzinę przez GitHub Actions.
-Każde uruchomienie:
-  1. Auto-rozlicza PENDING kupony (dynamiczny days_back)
-  2. Jeśli coś rozliczył — wysyła szczegółowe powiadomienie (nowa funkcja v1.6)
-  3. Sprawdza nowe komendy i odpowiada
+Sprawdza nowe komendy i odpowiada. Nie rozlicza kuponów i nie zużywa limitu
+The Odds API: rozliczanie robi raz dziennie `python main.py resolve`.
 
 Komendy:
   /help              – lista komend
@@ -33,7 +31,8 @@ from notify.finance import (
     get_summary,
     set_initial_balance,
 )
-from notify.telegram import send_message, send_stats, send_resolved_notification
+from notify.telegram import send_message, send_stats
+from pipeline.api_utils import redact
 
 log = logging.getLogger(__name__)
 
@@ -50,11 +49,14 @@ def _get_updates(offset: int = 0) -> list:
             params={"offset": offset, "timeout": 5, "allowed_updates": ["message"]},
             timeout=15,
         )
-        resp.raise_for_status()
-        return resp.json().get("result", [])
-    except Exception as e:
-        log.warning(f"getUpdates error: {e}")
+    except requests.RequestException as e:
+        # Chwilowa przerwa w sieci: komendy poczekają do następnego uruchomienia.
+        log.warning(f"getUpdates error: {redact(e)}")
         return []
+    if resp.status_code != 200:
+        # 401 = zły token, 409 = drugi program używa tego samego bota
+        raise RuntimeError(f"Telegram getUpdates: HTTP {resp.status_code}")
+    return resp.json().get("result", [])
 
 
 def _load_offset() -> int:
@@ -274,23 +276,9 @@ def _dispatch(text: str) -> None:
 def poll_and_respond() -> int:
     """
     Sprawdza nowe wiadomości i odpowiada na komendy.
-    Przy każdym wywołaniu auto-rozlicza PENDING kupony.
-
-    v1.6: używa send_resolved_notification() — szczegółowe powiadomienie
-    z listą rozliczonych kuponów (wynik, nogi, finansowe, CLV).
     """
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        log.warning("Brak TELEGRAM_TOKEN lub TELEGRAM_CHAT_ID – bot wyłączony.")
-        return 0
-
-    try:
-        from model.evaluate import auto_resolve_pending_coupons
-        resolved = auto_resolve_pending_coupons()
-        if resolved:
-            pending = _get_pending()
-            send_resolved_notification(resolved, get_summary(), pending)
-    except Exception as e:
-        log.warning(f"Auto-resolve error: {e}")
+        raise RuntimeError("Brak TELEGRAM_TOKEN lub TELEGRAM_CHAT_ID")
 
     offset    = _load_offset()
     updates   = _get_updates(offset)

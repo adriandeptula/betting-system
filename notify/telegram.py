@@ -4,17 +4,25 @@ Wysyła kupony i alerty przez Telegram Bot API.
 
 v1.6 zmiany:
   - send_stats(): sekcja CLV (avg_clv, clv_positive_pct, clv_legs)
+  - tryb „na papierze” (config.PAPER_MODE): typy bez stawek
 """
 import logging
 from datetime import datetime
+from html import escape
+from zoneinfo import ZoneInfo
 
 import requests
 
 from config import LEAGUES, TELEGRAM_CHAT_ID, TELEGRAM_TOKEN
+from pipeline.api_utils import redact
 
 log = logging.getLogger(__name__)
 
 _API_URL = "https://api.telegram.org/bot{token}/sendMessage"
+_WARSAW  = ZoneInfo("Europe/Warsaw")
+
+# Licznik niewysłanych wiadomości; main.py kończy zadanie błędem, gdy > 0.
+failed_sends = 0
 
 
 def send_message(text: str) -> bool:
@@ -22,7 +30,9 @@ def send_message(text: str) -> bool:
     Wysyła wiadomość na Telegram. Zwraca True przy sukcesie.
     W trybie developerskim (brak tokenu) wypisuje na konsolę.
     """
+    global failed_sends
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
+        failed_sends += 1
         log.error("Brak TELEGRAM_TOKEN lub TELEGRAM_CHAT_ID!")
         print("\n" + "=" * 60)
         print(text)
@@ -39,7 +49,8 @@ def send_message(text: str) -> bool:
         resp.raise_for_status()
         return True
     except Exception as e:
-        log.error(f"Błąd Telegram: {e}")
+        failed_sends += 1
+        log.error(f"Błąd Telegram: {redact(e)}")
         return False
 
 
@@ -108,94 +119,104 @@ def format_coupon(coupon: dict, index: int) -> str:
     return "\n".join(lines)
 
 
+def _local_time(value: str) -> str:
+    """Czas UTC z API → czas polski, np. „sob. 09.05, 13:30”."""
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(_WARSAW)
+    except (ValueError, AttributeError):
+        return "brak danych"
+    days = ("pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz.")
+    return f"{days[dt.weekday()]} {dt:%d.%m, %H:%M}"
+
+
+def format_paper_coupon(coupon: dict, index: int) -> str:
+    """Typ „na papierze”: bez stawek, z datą meczu, godziną kursu i zastrzeżeniami."""
+    names = {code: info["name"] for code, info in LEAGUES.items()}
+    lines = [f"{_type_emoji(coupon['type'])} <b>TYP #{index} — {coupon['type']}</b>"]
+
+    for i, leg in enumerate(coupon["legs"], 1):
+        code  = leg.get("league_code", "")
+        teams = f"{escape(leg['home_team'])} – {escape(leg['away_team'])}"
+        lines += [
+            f"\n<b>{i}. {teams}</b>",
+            f"   🏆 {names.get(code, code)}",
+            f"   🗓 {_local_time(leg.get('commence_time', ''))}",
+            f"   {_outcome_emoji(leg['bet_outcome'])} <b>{leg['bet_label']}</b>",
+            f"   💰 Kurs: <b>{leg['bet_odds']:.2f}</b> (z {_local_time(leg.get('odds_at', ''))})",
+            f"   📊 Szansa: model {leg['model_prob']:.0%}, rynek {leg['market_prob']:.0%}",
+        ]
+        if leg["bet_outcome"] in ("1X", "X2", "12"):
+            lines.append("   ⚠️ <i>Kurs wyliczony, u bukmachera będzie niższy.</i>")
+        if code == "EK":
+            lines.append("   ⚠️ <i>Model nie ma danych o Ekstraklasie.</i>")
+
+    lines.append(f"\n🎲 Łączny kurs: <b>{coupon['total_odds']:.2f}</b>")
+    return "\n".join(lines)
+
+
 def send_coupons(coupons: list, first_coupon_index: int = 1) -> None:
     """Wysyła wszystkie kupony na Telegram."""
-    date_str = datetime.now().strftime("%d.%m.%Y %H:%M")
+    date_str = datetime.now(_WARSAW).strftime("%d.%m.%Y %H:%M")
 
     if not coupons:
         send_message(
             f"ℹ️ <b>AI Betting System</b> — {date_str}\n\n"
-            "Brak value betów spełniających kryteria.\n"
-            "Czekamy na lepsze okazje. 📉"
+            "Żaden mecz nie spełnia dziś kryteriów."
         )
         return
 
-    send_message(
-        f"🤖 <b>AI BETTING SYSTEM</b>\n"
-        f"📅 {date_str}\n"
-        "━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"Znaleziono <b>{len(coupons)}</b> kuponów z wartościowymi zakładami.\n\n"
-        "⚠️ <i>Zarządzaj bankrollem odpowiedzialnie.\n"
-        "Stawiaj tylko stawki Kelly lub mniej.</i>"
-    )
+    paper = any(c.get("paper") for c in coupons)
+    if paper:
+        intro = (
+            "📝 <b>Tryb testowy, bez stawek.</b>\n"
+            "Model nie ma potwierdzonej przewagi nad bukmacherem. "
+            "Te typy służą do sprawdzenia go, nie do gry."
+        )
+    else:
+        intro = (
+            f"Łączna stawka Kelly: <b>{sum(c['stake'] for c in coupons):.0f} PLN</b>\n"
+            "⚠️ <i>To szacunki, nie gwarancja zysku.</i>"
+        )
+    send_message(f"🤖 <b>AI BETTING SYSTEM</b>\n📅 {date_str}, typów: {len(coupons)}\n\n{intro}")
 
     for i, coupon in enumerate(coupons, first_coupon_index):
-        send_message(format_coupon(coupon, i))
-
-    total_stake = sum(c["stake"] for c in coupons)
-    last_index  = first_coupon_index + len(coupons) - 1
-    stake_hints = "  ".join(
-        f"<code>/stake {i} ...</code>"
-        for i in range(first_coupon_index, last_index + 1)
-    )
-    send_message(
-        f"━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"💼 Łączne zaangażowanie Kelly: <b>{total_stake:.0f} PLN</b>\n"
-        f"📋 Kuponów: {len(coupons)}\n\n"
-        f"<b>Zaloguj swoje stawki:</b>\n"
-        f"{stake_hints}\n\n"
-        "<i>Pamiętaj: to szacunki probabilistyczne,\n"
-        "nie gwarancja zysku.</i> 🍀"
-    )
+        send_message(format_paper_coupon(coupon, i) if paper else format_coupon(coupon, i))
 
 
 def send_alert(message: str) -> None:
     """Wysyła alert o błędzie pipeline'u."""
-    send_message(f"🚨 <b>ALERT SYSTEMU</b>\n\n{message[:3000]}")
+    send_message(f"🚨 <b>ALERT SYSTEMU</b>\n\n{escape(redact(message)[:3000])}")
 
 
 def send_stats(stats: dict) -> None:
-    """
-    Wysyła cotygodniowe statystyki Model ROI + CLV.
-
-    v1.6: dodana sekcja CLV gdy clv_legs >= 5.
-    CLV > 0 średnio = model ma rzeczywisty edge nad rynkiem (niezależnie od wyników).
-    """
-    roi_emoji = "📈" if stats.get("model_roi", 0) >= 0 else "📉"
-
+    """Wysyła statystyki: typy na papierze, starsze kupony i CLV."""
+    settled = stats.get("paper_won", 0) + stats.get("paper_lost", 0)
     msg = (
-        f"📊 <b>MODEL ROI — STATYSTYKI</b>\n"
-        "━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"Łącznie kuponów:     {stats.get('total_coupons', 0)}\n"
-        f"Wygrane:             {stats.get('won', 0)} ✅\n"
-        f"Przegrane:           {stats.get('lost', 0)} ❌\n"
-        f"Oczekujące:          {stats.get('pending', 0)} ⏳\n"
-        "━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"💰 Postawiono (rozl.): <b>{stats.get('staked_resolved', 0):.0f} PLN</b>\n"
-        f"💵 Zwrot (WON):        <b>{stats.get('total_model_return', 0):.0f} PLN</b>\n"
-        f"{roi_emoji} Model ROI:          <b>{stats.get('model_roi', 0):.1f}%</b>\n"
+        "📊 <b>STATYSTYKI</b>\n\n"
+        "<b>Typy testowe</b> (1 jednostka na kupon)\n"
+        f"Wygrane {stats.get('paper_won', 0)}, przegrane {stats.get('paper_lost', 0)}, "
+        f"w grze {stats.get('paper_pending', 0)}\n"
     )
+    if settled:
+        msg += f"Zwrot: <b>{stats['paper_roi']:+.1f}%</b>\n"
+    if settled < 300:
+        msg += f"<i>Próba za mała na wnioski ({settled} z min. 300).</i>\n"
 
-    clv_legs = stats.get("clv_legs", 0)
-    if clv_legs >= 5:
-        clv_avg   = stats.get("clv_avg", 0.0)
-        clv_pos   = stats.get("clv_positive_pct", 0.0)
-        clv_emoji = "🟢" if clv_avg >= 1.0 else ("🟡" if clv_avg >= 0 else "🔴")
+    if stats.get("total_coupons", 0):
         msg += (
-            "━━━━━━━━━━━━━━━━━━━━━━\n"
-            f"📐 <b>CLV (Closing Line Value)</b>\n"
-            f"{clv_emoji} Średnie CLV:     <b>{clv_avg:+.2f}%</b>\n"
-            f"📊 Dodatnie CLV:   <b>{clv_pos:.0f}%</b> nóg\n"
-            f"📋 Próbek CLV:     {clv_legs}\n"
-            "<i>CLV &gt; 0% długoterminowo = model ma edge nad rynkiem</i>\n"
+            "\n<b>Starsze kupony</b> (kwiecień–maj 2026)\n"
+            f"Wygrane {stats['won']}, przegrane {stats['lost']}, nierozliczone {stats['pending']}\n"
+            f"Zwrot: {stats['model_roi']:+.1f}%. <i>To nie dowód skuteczności: "
+            "dwa prawie identyczne kupony z kursem 19 dały ponad połowę zwrotu.</i>\n"
         )
-    elif clv_legs > 0:
-        msg += f"📐 CLV: {clv_legs} nóg (potrzeba ≥5 do analizy)\n"
 
-    msg += (
-        "<i>(sugerowane stawki Kelly, nie rzeczywiste gracza)\n"
-        "Użyj /balance żeby zobaczyć swój rzeczywisty P&amp;L.</i>"
-    )
+    if stats.get("clv_legs", 0) >= 5:
+        msg += (
+            f"\n📐 CLV: <b>{stats['clv_avg']:+.2f}%</b>, "
+            f"dodatnie {stats['clv_positive_pct']:.0f}% z {stats['clv_legs']} typów\n"
+        )
+    if stats.get("overdue", 0):
+        msg += f"\n⚠️ Kupony bez wyniku od ponad 3 dni: {stats['overdue']}. Wymagają sprawdzenia.\n"
 
     send_message(msg)
 
@@ -248,10 +269,14 @@ def format_resolved_notification(resolved: list[dict]) -> str:
             away    = leg.get("away_team", "?")[:14]
             outcome = leg.get("bet_outcome", "?")
             label   = leg.get("bet_label", outcome)
-            lines.append(f"   {home} vs {away} → <b>{label}</b>")
+            score   = f", wynik {leg['final_score']}" if leg.get("final_score") else ""
+            day     = _local_time(leg.get("commence_time", ""))
+            lines.append(f"   {escape(home)} – {escape(away)} ({day}): <b>{label}</b>{score}")
 
         # Finansowe
-        if result == "WON":
+        if r.get("paper"):
+            pass
+        elif result == "WON":
             lines.append(f"   💰 Kelly: {stake:.0f} PLN | Zwrot: <b>{payout:.0f} PLN</b> (+{payout - stake:.0f})")
         else:
             lines.append(f"   💸 Kelly: {stake:.0f} PLN | Strata: -{stake:.0f} PLN")
@@ -262,7 +287,7 @@ def format_resolved_notification(resolved: list[dict]) -> str:
             lines.append(f"   📐 CLV: {clv_str}")
 
     # Podsumowanie finansowe
-    if len(resolved) > 1:
+    if any(not r.get("paper") for r in resolved) and len(resolved) > 1:
         lines.append("")
         lines.append("━━━━━━━━━━━━━━━━━━━━━━")
         total_stake  = sum(r["stake"]  for r in resolved)
@@ -275,24 +300,7 @@ def format_resolved_notification(resolved: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def send_resolved_notification(resolved: list[dict], summary: dict, pending: dict | None = None) -> None:
-    """
-    Wysyla pelne powiadomienie po auto-rozliczeniu kuponow.
-
-    Args:
-        resolved: lista z auto_resolve_pending_coupons()
-        summary:  slownik z finance.get_summary()
-        pending:  slownik z evaluate.get_pending_summary() (opcjonalny)
-    """
-    from notify.finance import format_summary_message
-
-    if not resolved:
-        return
-
-    # Najpierw szczegoly rozliczonych kuponow
-    details_msg = format_resolved_notification(resolved)
-    if details_msg:
-        send_message(details_msg)
-
-    # Potem aktualny stan finansowy
-    send_message(format_summary_message(summary, pending))
+def send_resolved_notification(resolved: list[dict]) -> None:
+    """Wysyła powiadomienie o rozliczonych kuponach."""
+    if resolved:
+        send_message(format_resolved_notification(resolved))
